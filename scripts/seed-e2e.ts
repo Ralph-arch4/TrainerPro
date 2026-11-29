@@ -27,6 +27,12 @@ try {
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY!;
+// Guest password comes from .env.local (never hard-code it: the repo history is readable)
+const SEED_PASSWORD = process.env.SEED_GUEST_PASSWORD ?? "";
+if (SEED_PASSWORD.length < 12) {
+  console.error("Set SEED_GUEST_PASSWORD (at least 12 characters) in .env.local");
+  process.exit(1);
+}
 
 if (!SUPABASE_URL || !SERVICE_KEY) {
   console.error("Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in .env.local");
@@ -62,7 +68,7 @@ async function seed() {
 
   for (const { n, email } of GUESTS) {
     console.log(`─── Guest${n} (${email}) ───`);
-    const password = "Ciao04";
+    const password = SEED_PASSWORD;
 
     // 1. Create auth user (upsert-style: delete if exists first)
     const { data: existing } = await admin.auth.admin.listUsers();
@@ -171,7 +177,7 @@ async function seed() {
   console.log("✅ Seed complete.");
   console.log("\n🔑 Login credentials:");
   GUESTS.forEach(({ n, email }) => {
-    console.log(`   Guest${n}: ${email} / Ciao04`);
+    console.log(`   Guest${n}: ${email} (password: SEED_GUEST_PASSWORD)`);
   });
 }
 

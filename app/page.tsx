@@ -719,6 +719,8 @@ export default function LandingPage() {
         <div className="flex items-center gap-6 text-xs font-mono" style={{ color: "var(--text-dim)" }}>
           <Link href="/login"    className="hover:text-[var(--accent)] transition-colors">Accedi</Link>
           <Link href="/register" className="hover:text-[var(--accent)] transition-colors">Registrati</Link>
+          <Link href="/privacy"  className="hover:text-[var(--accent)] transition-colors">Privacy</Link>
+          <Link href="/termini"  className="hover:text-[var(--accent)] transition-colors">Termini</Link>
         </div>
       </footer>
     </div>

@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV === "development";
+
 const securityHeaders = [
   // Prevent clickjacking — page cannot be embedded in an iframe
   { key: "X-Frame-Options", value: "DENY" },
@@ -11,18 +13,18 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   // Disable browser features not used by this app
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
-  // Legacy XSS protection (belt-and-suspenders for older browsers)
-  { key: "X-XSS-Protection", value: "1; mode=block" },
+  // Legacy XSS auditor off: the old "1; mode=block" can itself be abused; CSP protects instead
+  { key: "X-XSS-Protection", value: "0" },
   // Content Security Policy — allows Supabase, Vercel analytics, Three.js/WebGL,
   // inline styles (needed by Tailwind JIT & React inline style props).
   // 'unsafe-inline' is required for CSS-in-JS and inline style props.
-  // 'wasm-unsafe-eval' is required for Three.js WebGL shaders.
+  // 'unsafe-eval' only in development (React Refresh needs it); never in production.
   {
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
       // Scripts: self + Vercel analytics
-      "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://vercel.live",
+      `script-src 'self'${isDev ? " 'unsafe-eval'" : ""} 'unsafe-inline' https://vercel.live`,
       // Styles: self + inline (required by Tailwind inline style props)
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       // Fonts
@@ -33,6 +35,10 @@ const securityHeaders = [
       "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://vercel.live",
       // WebWorkers and blobs (Three.js)
       "worker-src 'self' blob:",
+      // No plugins, no <base> hijacking, forms only to our origin
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
       // No frames allowed
       "frame-src 'none'",
       "frame-ancestors 'none'",

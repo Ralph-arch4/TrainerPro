@@ -19,7 +19,7 @@ AS $$
   SELECT EXISTS (
     SELECT 1 FROM auth.users
     WHERE id = auth.uid()
-      AND email = 'raffaele.dinora0409@gmail.com'
+      AND false  -- superseded by 028 (role 'admin' in public.user_roles); no email hard-coded here
   );
 $$;
 
