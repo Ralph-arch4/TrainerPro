@@ -159,6 +159,7 @@ const OVERRIDE_IDS: Array<[string, string | null]> = [
   ["croci+inclinata", "Incline_Dumbbell_Flyes"],
   ["croci+basso", "Low_Cable_Crossover"],
   ["croci+cav", "Cable_Crossover"],
+  ["french press+panca", "Lying_Triceps_Press"],
   ["french press+manubri", "Standing_Dumbbell_Triceps_Extension"],
   ["rematore+manubri", "One-Arm_Dumbbell_Row"],
   ["push down+corda", "Triceps_Pushdown_-_Rope_Attachment"],
