@@ -37,6 +37,23 @@ function checkRateLimit(ip: string): boolean {
   return entry.count <= RATE_LIMIT;
 }
 
+// Shared limit in Postgres (check_rate_limit, service_role only since 031):
+// survives cold starts and is shared across instances. Fails open on DB errors
+// so a missing function never blocks a client's form.
+async function checkSharedRateLimit(ip: string): Promise<boolean> {
+  try {
+    const { data, error } = await adminDb().rpc("check_rate_limit", {
+      p_key: `intake:${ip}`,
+      p_limit: RATE_LIMIT,
+      p_window_sec: WINDOW_MS / 1000,
+    });
+    if (error) return true;
+    return data !== false;
+  } catch {
+    return true;
+  }
+}
+
 function getIp(req: NextRequest): string {
   return (
     req.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
@@ -76,7 +93,7 @@ export async function POST(
 ) {
   // Rate limiting
   const ip = getIp(req);
-  if (!checkRateLimit(ip)) {
+  if (!checkRateLimit(ip) || !(await checkSharedRateLimit(ip))) {
     return NextResponse.json(
       { error: "too_many_requests" },
       { status: 429, headers: { ...CORS, "Retry-After": "60" } },

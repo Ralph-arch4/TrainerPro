@@ -2,7 +2,7 @@
  * screenshots-portal.mjs
  * Captures /cliente/[token] and /scheda/[token] at mobile + desktop viewports.
  *
- * Requires: guest1@trainerpro.dev / Ciao04 seeded account with at least one client
+ * Requires: guest1@trainerpro.dev seeded (TEST_PASSWORD env) account with at least one client
  * named "Cliente Demo 1" that has a workout plan with a share_token.
  * If the selector fails, check seed-e2e.ts / run scripts/seed-e2e.ts first.
  *
@@ -13,7 +13,7 @@ import { mkdirSync } from "fs";
 
 const BASE_URL  = process.env.BASE_URL  ?? "https://trainer-pro-phi.vercel.app";
 const EMAIL     = process.env.TEST_EMAIL    ?? "guest1@trainerpro.dev";
-const PASSWORD  = process.env.TEST_PASSWORD ?? "Ciao04";
+const PASSWORD  = process.env.TEST_PASSWORD ?? "";
 
 mkdirSync("screenshots", { recursive: true });
 

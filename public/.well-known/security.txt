@@ -1,0 +1,8 @@
+# Segnalazioni di sicurezza per REC Studio
+# Se trovi una vulnerabilita', scrivici: rispondiamo entro 5 giorni lavorativi.
+# Non accedere a dati di altri utenti e non interrompere il servizio durante i test.
+Contact: mailto:EMAIL-DA-INSERIRE
+Expires: 2027-11-29T00:00:00.000Z
+Preferred-Languages: it, en
+Canonical: https://trainer-pro-phi.vercel.app/.well-known/security.txt
+Policy: https://trainer-pro-phi.vercel.app/termini

@@ -370,6 +370,18 @@ export const useAppStore = create<AppState>()(
       removeNote: (clientId, noteId) =>
         set((s) => ({ clients: s.clients.map((c) => c.id === clientId ? { ...c, notes: c.notes.filter((n) => n.id !== noteId) } : c) })),
     }),
-    { name: "trainerpro-storage" }
+    {
+      name: "trainerpro-storage",
+      // Persist only the session basics. Client data (health info, plans,
+      // measurements) is reloaded from Supabase at every visit and never left
+      // in localStorage, where it would survive an expired session on a shared
+      // device and be readable by any injected script.
+      version: 1,
+      partialize: (s) => ({ user: s.user, activeClientId: s.activeClientId }),
+      migrate: (persisted) => {
+        const p = (persisted ?? {}) as Partial<AppState>;
+        return { user: p.user ?? null, activeClientId: p.activeClientId ?? null } as AppState;
+      },
+    }
   )
 );

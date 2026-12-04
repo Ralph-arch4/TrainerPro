@@ -3,7 +3,7 @@ import { mkdirSync } from "fs";
 
 const BASE_URL  = "https://trainer-pro-phi.vercel.app";
 const EMAIL     = process.env.TEST_EMAIL    ?? "guest1@e2e.trainerpro.test";
-const PASSWORD  = process.env.TEST_PASSWORD ?? "Ciao04";
+const PASSWORD  = process.env.TEST_PASSWORD ?? "";
 
 mkdirSync("screenshots", { recursive: true });
 
